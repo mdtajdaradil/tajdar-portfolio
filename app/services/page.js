@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { Chips, Head, PageHead, Cta } from '@/components/Bits';
+import PlatformFinder from '@/components/PlatformFinder';
+import FeaturedWork from '@/components/FeaturedWork';
 import { SITE, CASES } from '@/lib/data';
 import { gmailLink } from '@/lib/contact';
 import { SERVICE_GROUPS, SERVICE_COUNT, SV_PROCESS, SV_WHY, SV_INDUSTRIES, SV_FAQ } from '@/lib/services';
@@ -13,7 +15,7 @@ const mail = s => gmailLink('Project enquiry: ' + s);
 export default function Services() {
   return (<>
     <PageHead k="Freelance and contract work" t="Websites and stores, built end to end." p={`Drupal 10, Shopify, WordPress, React and Next.js work for businesses, nonprofits and shops. ${SERVICE_COUNT} services, one developer, from brief to launch and support.`}>
-      <ul className="chips">{SERVICE_GROUPS.map(g => <li key={g.id}><a href={'#' + g.id}>{g.t}</a></li>)}</ul>
+      <ul className="chips">{SERVICE_GROUPS.map(g => <li key={g.id}><a href={'#' + g.id}>{g.t}</a></li>)}<li><a href="#platform-finder">Which platform?</a></li><li><a href="#selected-work">Selected work</a></li></ul>
       <div className="row"><a className="btn p" href={mail('General')} {...ext}>Start a project</a><a className="btn" href={SITE.wa} {...ext}>WhatsApp</a><Link className="btn" href="/projects">See live work</Link></div>
     </PageHead>
 
@@ -33,6 +35,16 @@ export default function Services() {
         })}</div>
       </div></section>
     ); })}
+
+    <section id="platform-finder" className="sec"><div className="w">
+      <Head k="Choosing a platform" t="Not sure what to build it on?" p="Pick what you are building and see the platform I would suggest, and why. The table underneath compares all four." />
+      <PlatformFinder />
+    </div></section>
+
+    <section id="selected-work" className="sec alt"><div className="w">
+      <div className="hrow"><Head k="Selected work" t="Proof, not promises." p="Live sites I built or still maintain. Each one links to the case study and to the service behind it." /><Link className="btn" href="/projects">All projects →</Link></div>
+      <FeaturedWork />
+    </div></section>
 
     <section className="sec"><div className="w"><Head k="Process" t="How a project runs." p="Six steps, the same every time, so you always know what happens next." />
       <ol className="g3 plan">{SV_PROCESS.map(([t, d], i) => <li key={t} className="card" data-r style={{ '--d': i % 3 }}><span className="num">0{i + 1}</span><h3>{t}</h3><p className="mu">{d}</p></li>)}</ol></div></section>
