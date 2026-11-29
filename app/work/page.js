@@ -1,44 +1,53 @@
-import { Chips, Cta } from '@/components/Bits';
-import { Tilt, WorkIndex } from '@/components/Fx';
-import { CASES, WORK_KPI, WORK_FILTERS } from '@/lib/data';
-export const metadata = { title: 'Projects and Case Studies', description: 'Five live Drupal and Shopify projects with the problem, my role, the build steps, tools and outcome: Nayan Sukh Exclusive, Oxfam Pacific, Cricket Discounts, Cric Predictor and Maltalingua.', alternates: { canonical: '/work' } };
-const IDX = CASES.map(({ id, n, p, h }) => ({ id, n, p, h }));
-export default function Work() {
+import Link from 'next/link';
+import { Chips, Head, Actions, Cta, ProjectCard } from '@/components/Bits';
+import { SNAPSHOT, EXP_KPI, PILLARS, TIERS, CASES, JOURNEY } from '@/lib/data';
+import { SERVICE_GROUPS } from '@/lib/services';
+const K = ({ c, children }) => <b className={'k' + c}>{children}</b>;
+const ABOUT = [
+  <>Nice to meet you! I’m Tajdar, a <K c="g">Full Stack Developer</K> from Ranchi.</>,
+  <>For nearly <K c="y">3 years</K> I have worked on <K c="b">live client projects</K>: nonprofit, e-commerce, sports and education sites.</>,
+  <>Every day I work in <K c="g">Drupal 10</K>, <K c="b">PHP</K> and <K c="y">Twig</K>: custom modules, content architecture and <K c="r">Pantheon</K> releases.</>,
+  <>On my own I run a <K c="g">Shopify</K> store in <K c="b">Liquid</K>, with <K c="y">Razorpay</K>, COD and speed work.</>,
+  <>Now I’m looking for a <K c="g">full-time role</K> where I can <K c="r">build</K>, <K c="b">own</K> and <K c="y">grow</K>.</>,
+];
+const FEATURED = ['nayan', 'oxfam', 'cricpredictor'].map(id => CASES.find(c => c.id === id));
+export default function Home() {
   return (<>
-    <section className="ph"><div className="w">
-      <span className="st"><i />All five sites are live</span>
-      <h1 style={{ marginTop: 20, maxWidth: '15ch' }}><span className="ln" style={{ '--i': 0 }}><span>Work you can</span></span><span className="ln" style={{ '--i': 1 }}><span>open and click.</span></span></h1>
-      <p className="lead">Each case study shows the problem, my role, how it was built, the tools and what it proves. Every link goes to the real site.</p>
-      <div className="xk" data-r style={{ marginTop: 36 }}>{WORK_KPI.map(([n, s, l]) => <div key={l}><span className="sr">{n} {l}</span><span className="cnt" aria-hidden="true" data-s={s} style={{ '--to': n }} /><p className="mu">{l}</p></div>)}</div>
+    <section className="hero">
+      <span className="bgw" aria-hidden="true">develop</span>
+      <div className="w hc">
+        <span className="tag">home</span>
+        <h1>Hi, I’m Tajdar, a <em>full stack</em> developer</h1>
+        <p className="lead">I build and ship Drupal 10 sites and Shopify stores, from Twig and Liquid templates to custom PHP modules, payments and production support.</p>
+        <Actions />
+      </div>
+      <div className="w"><div className="win ed" data-r>
+        <div className="wh"><span>about-me.md</span><i /><i /><i /></div>
+        <ol>{ABOUT.map((l, i) => <li key={i}>{l}</li>)}</ol>
+      </div></div>
+    </section>
+    <section className="sec"><div className="w split">
+      <div><Head k="snapshot" t="The 30-second version." p="Everything a recruiter usually asks first." /></div>
+      <dl className="snap win">{SNAPSHOT.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </div></section>
 
-    <section className="sec" style={{ paddingTop: 50 }}><div className="w wf">
-      {WORK_FILTERS.map(([v], i) => <input key={v} type="radio" name="wf" id={'f-' + v} defaultChecked={i === 0} />)}
-      <div className="fbar" role="group" aria-label="Filter projects">{WORK_FILTERS.map(([v, t]) => <label key={v} htmlFor={'f-' + v}>{t}</label>)}</div>
-      <div className="wk">
-        <aside><WorkIndex items={IDX} /></aside>
-        <div>{CASES.map((c, i) => (
-          <article className="cs" id={c.id} data-p={c.p} key={c.id} style={{ '--h': c.h }}>
-            <div className="csh" data-r><span className="num" aria-hidden="true">0{i + 1}</span><div><small>{c.k} · {c.yr}</small><h2>{c.n}</h2><p className="mu">{c.role}</p></div></div>
-            <Tilt className="bf" data-r max={4}>
-              <div className="bb"><i /><i /><i /><span>{c.u}</span></div>
-              <div className={'scr' + (!c.shot && c.shotM ? ' po' : '')}>{c.shot ? <img src={c.shot} alt={c.n + ' homepage on desktop'} decoding="async" loading={i < 2 ? 'eager' : 'lazy'} /> : !c.shotM && <div className="bs mk" aria-hidden="true"><span className="sk h" /><span className="sk w" /><span className="sk s" /><div className="bg3"><span className="sk" /><span className="sk" /><span className="sk" /></div></div>}
-                {c.shotM && <div className="phn"><img src={c.shotM} alt={c.n + ' homepage on mobile'} decoding="async" loading={i < 2 ? 'eager' : 'lazy'} /></div>}
-                <a className="vis" href={'https://' + c.u} target="_blank" rel="noopener noreferrer">Visit live site<span className="sr"> {c.n}</span></a></div>
-            </Tilt>
-            <div className="cg" data-r>
-              <div><h3>The context</h3><p className="mu">{c.ctx}</p><h3 style={{ marginTop: 22 }}>The challenges</h3><ul className="chl">{c.ch.map(x => <li key={x}>{x}</li>)}</ul></div>
-              <div><h3>What I built</h3><ul className="bl">{c.sol.map(x => <li key={x}>{x}</li>)}</ul></div>
-            </div>
-            <ol className="fw" data-r aria-label="How it was built">{c.flow.map((f, k) => <li key={f} style={{ '--k': k }}><b>{k + 1}</b><span>{f}</span></li>)}</ol>
-            <div className="cg" data-r>
-              <div><h3>Tools</h3><Chips a={c.stack} /></div>
-              <div><h3>Outcome</h3><ul className="bl">{c.out.map(x => <li key={x}>{x}</li>)}</ul>{c.metric && <p className="mtr">{c.metric}</p>}</div>
-            </div>
-            <p className="shw" data-r><small>What this project shows</small>{c.shows}</p>
-          </article>))}</div>
-      </div>
-    </div></section>
-    <Cta img="/cta/work.webp" eyebrow="Live projects" h="Want to see how any of these was built?" p="Open the live site, then send me your questions." />
+    <section className="kpis"><div className="w"><ul>{EXP_KPI.map(([n, s, l]) => <li key={l}><b>{n}{s && <small> {s}</small>}</b><span>{l}</span></li>)}</ul></div></section>
+
+    <section className="sec"><div className="w"><Head k="Why me" t="What a team gets." p="What you can expect from me from the first sprint." />
+      <div className="g4">{PILLARS.map(([t, d], i) => <div key={t} className="card" data-r style={{ '--d': i }}><span className="num">0{i + 1}</span><h3>{t}</h3><p className="mu">{d}</p></div>)}</div></div></section>
+
+    <section className="sec alt"><div className="w"><Head k="Skills" t="Tools I work with." p="Grouped by how often I use them." />
+      <div className="tiers">{TIERS.map(([t, , a]) => <div key={t} className="tier" data-r><h3>{t}</h3><Chips a={a} /></div>)}</div></div></section>
+
+    <section className="sec"><div className="w"><div className="hrow"><Head k="Selected work" t="Live projects you can open." /><Link className="lk" href="/projects">All 5 case studies →</Link></div>
+      <div className="g3">{FEATURED.map((c, i) => <ProjectCard key={c.id} c={c} i={i} />)}</div></div></section>
+
+    <section className="sec alt"><div className="w"><div className="hrow"><Head k="Services" t="Need a website or store built?" p="Besides full-time roles, I take on select freelance projects. Twelve services, from landing pages to Drupal migrations." /><Link className="lk" href="/services">All services →</Link></div>
+      <div className="g4">{SERVICE_GROUPS.map((g, i) => <Link key={g.id} href={'/services#' + g.id} className="card svt" data-r style={{ '--d': i }}><span className="num">0{i + 1}</span><h3>{g.t}</h3><p className="mu">{g.d}</p><ul className="bl">{g.items.map(([id, t]) => <li key={id}>{t}</li>)}</ul></Link>)}</div></div></section>
+
+    <section className="sec"><div className="w"><div className="hrow"><Head k="Experience" t="From intern to full stack developer." /><Link className="lk" href="/experience">Full experience →</Link></div>
+      <ol className="tl">{JOURNEY.map(([d, t, p]) => <li key={t} data-r><time>{d}</time><div><h3>{t}</h3><p className="mu">{p}</p></div></li>)}</ol></div></section>
+
+    <Cta />
   </>);
 }

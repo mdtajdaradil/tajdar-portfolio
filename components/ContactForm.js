@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { SITE } from '@/lib/data';
-const SV = ['Full-time role', 'Contract role', 'Interview request', 'Other'];
+const SV = ['Full-time role', 'Contract role', 'Freelance project', 'Interview request', 'Other'];
 const F = ({ k, l, err, ...r }) => <label>{l}<input name={k} aria-invalid={!!err[k]} {...r} /><span className="er" role="alert">{err[k]}</span></label>;
 export default function ContactForm() {
   const [err, setErr] = useState({}), [done, setDone] = useState(false);
