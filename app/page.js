@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Chips, Head, Actions, Cta, ProjectCard } from '@/components/Bits';
 import { SNAPSHOT, EXP_KPI, PILLARS, TIERS, CASES, JOURNEY, SITE } from '@/lib/data';
 import { SERVICE_COUNT } from '@/lib/services';
+import { gmailLink } from '@/lib/contact';
 const K = ({ c, children }) => <b className={'k' + c}>{children}</b>;
 const ABOUT = [
   <>Nice to meet you! I’m Tajdar, a <K c="g">Full Stack Developer</K> from Ranchi.</>,
@@ -20,7 +21,7 @@ const PROMO_LINKS = [
   ['website-redesign', 'Website redesign', 'Fresh look, same content and rankings'],
   ['maintenance-support', 'Support and updates', 'A developer you can message'],
 ];
-const QUOTE = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Website or web app project');
+const QUOTE = gmailLink('Website or web app project');
 const FEATURED = ['nayan', 'oxfam', 'cricpredictor'].map(id => CASES.find(c => c.id === id));
 export default function Home() {
   return (<>
@@ -51,7 +52,7 @@ export default function Home() {
         <h2>Need a website or web application built?</h2>
         <p className="lead">From a business website or online store to a custom web app, I take it from idea to launch and support. Tell me what you need and I will reply within a day.</p>
         <ul className="bl pm-b">{PROMO_POINTS.map(x => <li key={x}>{x}</li>)}</ul>
-        <div className="row"><Link className="btn p" href="/services">Explore all services →</Link><a className="btn" href={QUOTE}>Request a quote</a><a className="btn" href={SITE.wa} target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+        <div className="row"><Link className="btn p" href="/services">Explore all services →</Link><a className="btn" href={QUOTE} target="_blank" rel="noopener noreferrer">Request a quote</a><a className="btn" href={SITE.wa} target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
         <p className="cmt">Fixed or milestone-based quotes · Clients in India and abroad · Email and WhatsApp</p>
       </div>
       <div className="win">

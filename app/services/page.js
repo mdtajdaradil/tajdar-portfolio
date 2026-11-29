@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Chips, Head, PageHead, Cta } from '@/components/Bits';
 import { SITE, CASES } from '@/lib/data';
+import { gmailLink } from '@/lib/contact';
 import { SERVICE_GROUPS, SERVICE_COUNT, SV_PROCESS, SV_WHY, SV_INDUSTRIES, SV_FAQ } from '@/lib/services';
 export const metadata = {
   title: 'Services',
@@ -8,12 +9,12 @@ export const metadata = {
   alternates: { canonical: '/services' },
 };
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
-const mail = s => 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Project enquiry: ' + s);
+const mail = s => gmailLink('Project enquiry: ' + s);
 export default function Services() {
   return (<>
     <PageHead k="Freelance and contract work" t="Websites and stores, built end to end." p={`Drupal 10, Shopify, WordPress, React and Next.js work for businesses, nonprofits and shops. ${SERVICE_COUNT} services, one developer, from brief to launch and support.`}>
       <ul className="chips">{SERVICE_GROUPS.map(g => <li key={g.id}><a href={'#' + g.id}>{g.t}</a></li>)}</ul>
-      <div className="row"><a className="btn p" href={mail('General')}>Start a project</a><a className="btn" href={SITE.wa} {...ext}>WhatsApp</a><Link className="btn" href="/projects">See live work</Link></div>
+      <div className="row"><a className="btn p" href={mail('General')} {...ext}>Start a project</a><a className="btn" href={SITE.wa} {...ext}>WhatsApp</a><Link className="btn" href="/projects">See live work</Link></div>
     </PageHead>
 
     {SERVICE_GROUPS.map((g, gi) => { const base = SERVICE_GROUPS.slice(0, gi).reduce((n, x) => n + x.items.length, 0); return (
@@ -27,7 +28,7 @@ export default function Services() {
               <div><h4>Best for</h4><p>{who}</p><h4 style={{ marginTop: 16 }}>Tools</h4><Chips a={tools} /></div>
               <div><h4>What you get</h4><ul className="bl">{gets.map(x => <li key={x}>{x}</li>)}</ul></div>
             </div>
-            <p className="pl">{c && <Link className="lk" href={'/projects#' + c.id}>Proof: {c.n}</Link>}<a className="lk" href={mail(t)}>Ask about this →</a></p>
+            <p className="pl">{c && <Link className="lk" href={'/projects#' + c.id}>Proof: {c.n}</Link>}<a className="lk" href={mail(t)} {...ext}>Ask about this →</a></p>
           </article>);
         })}</div>
       </div></section>

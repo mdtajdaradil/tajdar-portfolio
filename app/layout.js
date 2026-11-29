@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import StatusBar from '@/components/StatusBar';
 import Motion from '@/components/Motion';
 import { SITE, CV } from '@/lib/data';
+import { gmailLink } from '@/lib/contact';
 const fd = Space_Grotesk({ subsets: ['latin'], variable: '--fd', display: 'swap' });
 const fm = JetBrains_Mono({ subsets: ['latin'], variable: '--fm', display: 'swap' });
 export const metadata = {
@@ -18,6 +19,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Md. Taj
 export default function Root({ children }) {
   return (<html lang="en" className={`${fd.variable} ${fm.variable}`} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('theme')||'dark';document.documentElement.dataset.theme=t}catch(e){}" }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} /></head>
     <body><a className="skip" href="#main">Skip to content</a><div className="glowbg" aria-hidden="true" /><Header /><main id="main">{children}
-      <footer><span>© 2026 Md. Tajdar Adil · Full Stack Developer</span><span><a href="/services">services</a> · <a href={CV}>cv.pdf</a> · <a href={SITE.li}>linkedin</a> · <a href={SITE.gh}>github</a> · <a href={'mailto:' + SITE.email}>email</a></span></footer></main>
+      <footer><span>© 2026 Md. Tajdar Adil · Full Stack Developer</span><span><a href="/services">services</a> · <a href={CV}>cv.pdf</a> · <a href={SITE.li}>linkedin</a> · <a href={SITE.gh}>github</a> · <a href={gmailLink('Hello')} target="_blank" rel="noopener noreferrer">email</a></span></footer></main>
       <StatusBar /><Motion /></body></html>);
 }
