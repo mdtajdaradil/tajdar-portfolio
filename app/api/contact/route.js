@@ -18,6 +18,19 @@ export async function POST(req) {
     if (!name || !message) return NextResponse.json({ error: 'Name and message are required.' }, { status: 400 });
     if (!/^\S+@\S+\.\S+$/.test(email)) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
 
+    // reCAPTCHA check (server side, the secret key never reaches the browser)
+    const secret = process.env.RECAPTCHA_SECRET_KEY;
+    if (!secret) {
+      console.error('Contact form: RECAPTCHA_SECRET_KEY is not set.');
+      return NextResponse.json({ error: 'Captcha is not configured on the server.' }, { status: 500 });
+    }
+    if (!d.captcha) return NextResponse.json({ error: 'Please complete the captcha.' }, { status: 400 });
+    const rc = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret, response: String(d.captcha) }),
+    }).then(r => r.json()).catch(() => ({ success: false }));
+    if (!rc.success) return NextResponse.json({ error: 'Captcha check failed. Please try again.' }, { status: 400 });
+
     const user = process.env.GMAIL_USER, pass = process.env.GMAIL_APP_PASSWORD;
     if (!user || !pass) {
       console.error('Contact form: GMAIL_USER or GMAIL_APP_PASSWORD is not set.');
